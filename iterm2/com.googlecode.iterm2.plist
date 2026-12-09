@@ -1569,7 +1569,7 @@ The script should do this: \(ai.prompt)</string>
 					<key>Escaping</key>
 					<integer>2</integer>
 					<key>Text</key>
-					<string>"5r</string>
+					<string>[13;5u</string>
 					<key>Version</key>
 					<integer>2</integer>
 				</dict>
@@ -10221,7 +10221,7 @@ The script should do this: \(ai.prompt)</string>
 					<key>Escaping</key>
 					<integer>2</integer>
 					<key>Text</key>
-					<string>"5r</string>
+					<string>[13;5u</string>
 					<key>Version</key>
 					<integer>2</integer>
 				</dict>
