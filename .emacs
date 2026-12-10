@@ -292,11 +292,17 @@ See URL `http://pypi.python.org/pypi/pyflakes'."
 ;; Installed by use-package
 ;; (add-to-list 'load-path "~/Documents/multiple-cursors.el")
 ;; (require 'multiple-cursors)
-;; f5 and f6 are bound to C-< and C-> in iTerm 2, respectively
+;; iTerm2 is set to send the standard xterm modifyOtherKeys sequences for C-<
+;; and C-> (\e[27;6;60~ and \e[27;6;62~), which are decoded as C-S-< and C-S->
+;; (see my-eval-after-load-xterm below). Emacs falls back to the C-< and C->
+;; bindings for those. iTerm2 used to send f5 and f6 for them instead, so
+;; those are still bound too.
 
 (use-package multiple-cursors
     :bind
-    (([f6] . mc/mark-next-like-this)
+    (("C->" . mc/mark-next-like-this)
+        ("C-<" . mc/mark-previous-like-this)
+        ([f6] . mc/mark-next-like-this)
         ([f5] . mc/mark-previous-like-this)))
 
 ;; ==== aggressive-indent-mode ====
@@ -1126,6 +1132,10 @@ is available. Enables copilot-mode if it isn't already."
     (end-of-line)
     (kill-line 0)))
 
+;; iTerm2 is set to send \e[127;6u (the standard CSI u sequence) for
+;; C-S-backspace, which is decoded in chopps-add-local-keys below. It used to
+;; send f7 instead, so that is still bound too.
+(global-set-key (kbd "<C-S-backspace>") 'kill-total-line)
 (global-set-key [f7] 'kill-total-line)
 
 ;; Make M-g TAB (move-to-column) fill spaces past the end of the line
@@ -1261,10 +1271,13 @@ cursor is already at the beginning, delete the newline.  Acts like the reverse
 
 (global-set-key (kbd "C-c u") 'universal-argument)
 
-;; I have iTerm 2 set to make Shift-Control-U send f8.
-(global-set-key [f8] 'universal-argument)
-
+;; iTerm2 and Konsole are set to send the standard xterm modifyOtherKeys
+;; sequence for C-S-u (\e[27;6;85~), which is decoded in
+;; my-eval-after-load-xterm below.
 (global-set-key (kbd "C-S-u") 'universal-argument)
+
+;; iTerm2 used to be set to make Shift-Control-U send f8.
+(global-set-key [f8] 'universal-argument)
 
 ;; Make Home and End go to the beginnng/end of the document, not line
 (global-set-key [home] 'beginning-of-buffer)
@@ -1323,8 +1336,12 @@ Return an event vector."
 
 ;; ===== iTerm2 keys ====
 
-;; Taken from the iterm mailing list. You need to set these up in the iTerm
-;; settings to enable them. For example, C-. is "5.
+;; Taken from the iterm mailing list. The ESC " sequences below are
+;; nonstandard, and had to be set up in the iTerm settings to enable them (for
+;; example, C-. was "5.). iTerm2 is now set to send the standard CSI u and
+;; xterm modifyOtherKeys sequences instead, which are decoded by xterm.el and
+;; by my-eval-after-load-xterm above, so these are only needed for a terminal
+;; that still has the old settings.
 
 (defun chopps-add-local-keys (&optional frame)
   (let ((keymap function-key-map))    ; was local-function-key-map (message "adding keys")
@@ -1357,6 +1374,7 @@ Return an event vector."
     (define-key keymap "\e[1;10C" [M-S-right])
     (define-key keymap "\e[1;10D" [M-S-left])
     (define-key keymap "\e[32;2u" [S-space])
+    (define-key keymap "\e[127;6u" [C-S-backspace])
     (define-key keymap (kbd "ESC \" 5 R") '[S-return])
     (define-key keymap (kbd "ESC \" 5 r") '[C-return])
     (define-key keymap (kbd "ESC \" 2 R") '[C-S-return])

@@ -842,7 +842,7 @@ The script should do this: \(ai.prompt)</string>
 			<key>Label</key>
 			<string></string>
 			<key>Text</key>
-			<string>"5'</string>
+			<string>[39;5u</string>
 			<key>Version</key>
 			<integer>1</integer>
 		</dict>
@@ -851,42 +851,42 @@ The script should do this: \(ai.prompt)</string>
 			<key>Action</key>
 			<integer>10</integer>
 			<key>Text</key>
-			<string>"5,</string>
+			<string>[44;5u</string>
 		</dict>
 		<key>0x2e-0x40000</key>
 		<dict>
 			<key>Action</key>
 			<integer>10</integer>
 			<key>Text</key>
-			<string>"5.</string>
+			<string>[46;5u</string>
 		</dict>
 		<key>0x3c-0x60000</key>
 		<dict>
 			<key>Action</key>
 			<integer>10</integer>
 			<key>Text</key>
-			<string>[15~</string>
+			<string>[27;6;60~</string>
 		</dict>
 		<key>0x3e-0x60000</key>
 		<dict>
 			<key>Action</key>
 			<integer>10</integer>
 			<key>Text</key>
-			<string>[17~</string>
+			<string>[27;6;62~</string>
 		</dict>
 		<key>0x3f-0x60000-0x2c-0x1</key>
 		<dict>
 			<key>Action</key>
 			<integer>10</integer>
 			<key>Text</key>
-			<string>[ab</string>
+			<string>[27;6;63~</string>
 		</dict>
 		<key>0x55-0x60000</key>
 		<dict>
 			<key>Action</key>
 			<integer>10</integer>
 			<key>Text</key>
-			<string>[19~</string>
+			<string>[27;6;85~</string>
 		</dict>
 		<key>0x69-0xc0000-0x22-0x1</key>
 		<dict>
@@ -895,7 +895,7 @@ The script should do this: \(ai.prompt)</string>
 			<key>Label</key>
 			<string></string>
 			<key>Text</key>
-			<string>[73;7u</string>
+			<string>[105;7u</string>
 			<key>Version</key>
 			<integer>1</integer>
 		</dict>
@@ -911,7 +911,7 @@ The script should do this: \(ai.prompt)</string>
 			<key>Action</key>
 			<integer>10</integer>
 			<key>Text</key>
-			<string>[18~</string>
+			<string>[127;6u</string>
 		</dict>
 		<key>0xd-0x100000</key>
 		<dict>
